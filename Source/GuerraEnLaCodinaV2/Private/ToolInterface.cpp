@@ -10,7 +10,7 @@ void UToolInterface::AbrirWidget()
 }
 void UToolInterface::CerrarWidget()
 {
-	SetVisibility(ESlateVisibility::Hidden);
+	RemoveFromParent();
 }
 
 void UToolInterface::ResetLevelCaller()
