@@ -1,9 +1,9 @@
-
 #pragma once
 
 #include "CoreMinimal.h"
 #include "GameFramework/HUD.h"
 #include "InputCoreTypes.h"
+#include "GameManager/GMState.h"  
 #include "HUDManager.generated.h"
 
 class UUserWidget;
@@ -44,6 +44,14 @@ public:
     //Return to Main Menu
     void GoToMainMenu();
 
+    //Receive the current state from the GameManager
+    void SetGameState(EGMState NewState);
+
+    EGMState GetGameState() const { return CurrentGMState; }
+
+    //Depending on the current state, pause menu may or may not be allowed
+    bool IsPauseAllowed() const;
+
 protected:
 
     virtual void BeginPlay() override;
@@ -59,4 +67,21 @@ private:
 
     UPROPERTY()
     TObjectPtr<UUserWidget> PauseWidget;
+
+    //Actual state
+    EGMState CurrentGMState = EGMState::StarGame;
+
+    
+    bool bStateReceived = false;
+
+    
+    void ApplyGameState();
+
+ 
+    void OnEnterStarGame();          //MainMenu(done)
+    void OnEnterPreparation();       //Pause nearly done 
+    void OnEnterFight();             //Pending
+    void OnEnterLoot();              //Pending
+    void OnEnterLevelTransition();   //Pending
+    void OnEnterEndGame();           //Pending
 };

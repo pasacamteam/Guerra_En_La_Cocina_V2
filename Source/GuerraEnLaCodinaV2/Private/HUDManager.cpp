@@ -38,7 +38,6 @@ void AHUDManager::BeginPlay()
 
         if (PauseMenuWidgetClass)
         {
-            
             EnableInput(PC);
 
             if (InputComponent)
@@ -79,7 +78,6 @@ void AHUDManager::BeginPlay()
         {
             MainMenuWidget->AddToViewport();
 
-            
             FInputModeUIOnly InputMode;
 
             InputMode.SetWidgetToFocus(
@@ -113,6 +111,97 @@ void AHUDManager::EndPlay(
     Super::EndPlay(EndPlayReason);
 }
 
+//GameManager state
+
+void AHUDManager::SetGameState(EGMState NewState)
+{
+    
+    if (bStateReceived && CurrentGMState == NewState)
+    {
+        return;
+    }
+
+    CurrentGMState = NewState;
+    bStateReceived = true;
+
+    ApplyGameState();
+}
+
+bool AHUDManager::IsPauseAllowed() const
+{
+    
+    if (!bStateReceived)
+    {
+        return true;
+    }
+
+   
+    return CurrentGMState != EGMState::StarGame;
+}
+
+void AHUDManager::ApplyGameState()
+{
+    switch (CurrentGMState)
+    {
+    case EGMState::StarGame:
+        OnEnterStarGame();
+        break;
+    case EGMState::Preparation:
+        OnEnterPreparation();
+        break;
+    case EGMState::Fight:
+        OnEnterFight();
+        break;
+    case EGMState::Loot:
+        OnEnterLoot();
+        break;
+    case EGMState::LevelTransition:
+        OnEnterLevelTransition();
+        break;
+    case EGMState::EndGame:
+        OnEnterEndGame();
+        break;
+    }
+}
+
+void AHUDManager::OnEnterStarGame(){
+    if (IsPauseOpen())
+    {
+        ClosePause();
+    }
+
+    if (MainMenuWidget)
+    {
+        MainMenuWidget->SetVisibility(ESlateVisibility::Visible);
+    }
+}
+
+void AHUDManager::OnEnterPreparation()
+{
+    
+}
+
+void AHUDManager::OnEnterFight()
+{
+    
+}
+
+void AHUDManager::OnEnterLoot()
+{
+   
+}
+
+void AHUDManager::OnEnterLevelTransition()
+{
+   
+}
+
+void AHUDManager::OnEnterEndGame()
+{
+    
+}
+
+// Pause
 bool AHUDManager::IsPauseOpen() const
 {
     return PauseWidget && PauseWidget->IsInViewport();
@@ -134,7 +223,7 @@ void AHUDManager::OpenPause()
 {
     APlayerController* PC = GetOwningPlayerController();
 
-    if (!PC || !PauseMenuWidgetClass || IsPauseOpen())
+    if (!PC || !PauseMenuWidgetClass || IsPauseOpen() || !IsPauseAllowed())
     {
         return;
     }
