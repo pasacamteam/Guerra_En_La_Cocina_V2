@@ -4,6 +4,9 @@
 #include "ToolInterface.h"
 #include "Components/Button.h"
 
+
+
+
 void UToolInterface::AbrirWidget()
 {
 	SetVisibility(ESlateVisibility::Visible);
@@ -20,3 +23,4 @@ void UToolInterface::ResetLevelCaller()
 void UToolInterface::GodMode()
 {
 }
+
