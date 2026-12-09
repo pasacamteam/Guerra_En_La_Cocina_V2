@@ -32,4 +32,14 @@ public:
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
+	UFUNCTION()
+	void Die();
+
+	void TakeDamageTest();
+
+	void MoveForward();
+	void MoveRight();
+	void MoveBackward();
+	void MoveLeft();
+
 };

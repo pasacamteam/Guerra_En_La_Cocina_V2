@@ -19,7 +19,7 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Health")
 	FOnDeath OnDeath;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
-	float healthBase;
+	float healthBase=100.0f;
 
 private:
 	float maximumHealth;
