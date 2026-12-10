@@ -37,9 +37,7 @@ public:
 
 	void TakeDamageTest();
 
-	void MoveForward();
-	void MoveRight();
-	void MoveBackward();
-	void MoveLeft();
+	void MoveForward(float Value);
+	void MoveRight(float Value);
 
 };
