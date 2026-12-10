@@ -34,10 +34,17 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 	PlayerInputComponent->BindKey(EKeys::F, IE_Pressed, this, &APlayerCharacter::TakeDamageTest);
-	PlayerInputComponent->BindKey(EKeys::W, IE_Pressed, this, &APlayerCharacter::MoveForward);
-	PlayerInputComponent->BindKey(EKeys::S, IE_Pressed, this, &APlayerCharacter::MoveBackward);
-	PlayerInputComponent->BindKey(EKeys::A, IE_Pressed, this, &APlayerCharacter::MoveLeft);
-	PlayerInputComponent->BindKey(EKeys::D, IE_Pressed, this, &APlayerCharacter::MoveRight);
+	PlayerInputComponent->BindAxis(
+		TEXT("MoveForward"),
+		this,
+		&APlayerCharacter::MoveForward
+	);
+
+	PlayerInputComponent->BindAxis(
+		TEXT("MoveRight"),
+		this,
+		&APlayerCharacter::MoveRight
+	);
 
 
 }
@@ -52,23 +59,13 @@ void APlayerCharacter::TakeDamageTest()
 {
 	HealthComponent->TakeDamage(25.0f);
 }
-void APlayerCharacter::MoveForward()
+void APlayerCharacter::MoveForward(float Value)
 {
-	AddMovementInput(GetActorForwardVector(), 1.0f);
+	AddMovementInput(GetActorForwardVector(), Value);
 }
 
-void APlayerCharacter::MoveRight()
+void APlayerCharacter::MoveRight(float Value)
 {
-	AddMovementInput(GetActorRightVector(), 1.0f);
-}
-
-void APlayerCharacter::MoveBackward()
-{
-	AddMovementInput(GetActorForwardVector(), -1.0f);	
-}
-
-void APlayerCharacter::MoveLeft()
-{
-	AddMovementInput(GetActorRightVector(), -1.0f);
+	AddMovementInput(GetActorRightVector(), Value);
 }
 
