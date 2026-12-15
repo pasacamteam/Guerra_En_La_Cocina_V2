@@ -34,6 +34,9 @@ void UHealthComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActo
 
 void UHealthComponent::TakeDamage(float damage)
 {
+if (invulnerable) {
+		return;
+}
 	currentHealth -= damage - damage * resistance;
 	if (currentHealth<=0)
 	{
@@ -69,6 +72,11 @@ void UHealthComponent::ResistanceUpgrade(float NewResistance)
 	else {
 		resistance = NewResistance;
 	}
+}
+
+void UHealthComponent::SetInvulnerable()
+{
+	invulnerable = !invulnerable;
 }
 
 float UHealthComponent::GetHealthBase() const
