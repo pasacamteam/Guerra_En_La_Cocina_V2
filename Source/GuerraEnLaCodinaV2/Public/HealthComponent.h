@@ -6,6 +6,7 @@
 #include "Components/ActorComponent.h"
 #include "HealthComponent.generated.h"
 
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnDeath);
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
@@ -25,6 +26,7 @@ private:
 	float maximumHealth;
 	float currentHealth;
 	float resistance;
+	bool invulnerable = false;
 
 
 
@@ -40,6 +42,8 @@ public:
 	void Heal(float healingAmount);
 	void HealthUpgrade(float percentageUpgrade);
 	void ResistanceUpgrade(float NewResistance);
+	UFUNCTION(BlueprintCallable, Category = "Health")
+	void SetInvulnerable();
 
 	float GetHealthBase() const;
 	//void SetHealthBase(float healthBase);
