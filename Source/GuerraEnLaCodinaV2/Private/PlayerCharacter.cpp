@@ -3,6 +3,7 @@
 
 #include "PlayerCharacter.h"
 #include "HealthComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 // Sets default values
 APlayerCharacter::APlayerCharacter()
@@ -17,6 +18,7 @@ APlayerCharacter::APlayerCharacter()
 void APlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+	HealthComponent->OnDeath.AddDynamic(this, &APlayerCharacter::Die);
 	
 }
 
@@ -31,6 +33,39 @@ void APlayerCharacter::Tick(float DeltaTime)
 void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
+	PlayerInputComponent->BindKey(EKeys::F, IE_Pressed, this, &APlayerCharacter::TakeDamageTest);
+	PlayerInputComponent->BindAxis(
+		TEXT("MoveForward"),
+		this,
+		&APlayerCharacter::MoveForward
+	);
 
+	PlayerInputComponent->BindAxis(
+		TEXT("MoveRight"),
+		this,
+		&APlayerCharacter::MoveRight
+	);
+
+
+}
+
+void APlayerCharacter::Die()
+{
+	UE_LOG(LogTemp, Warning, TEXT("ME MUERO"));
+	Destroy();
+}
+
+void APlayerCharacter::TakeDamageTest()
+{
+	HealthComponent->TakeDamage(25.0f);
+}
+void APlayerCharacter::MoveForward(float Value)
+{
+	AddMovementInput(GetActorForwardVector(), Value);
+}
+
+void APlayerCharacter::MoveRight(float Value)
+{
+	AddMovementInput(GetActorRightVector(), Value);
 }
 
