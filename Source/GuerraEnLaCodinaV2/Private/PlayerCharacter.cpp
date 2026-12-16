@@ -34,6 +34,7 @@ void APlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCom
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 	PlayerInputComponent->BindKey(EKeys::F, IE_Pressed, this, &APlayerCharacter::TakeDamageTest);
+	PlayerInputComponent->BindKey(EKeys::SpaceBar, IE_Pressed, this, &ACharacter::Jump);
 	PlayerInputComponent->BindAxis(
 		TEXT("MoveForward"),
 		this,
